@@ -2,6 +2,7 @@
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import { product } from '../config/product';
+import { ASSETS } from '../config/assets';
 ---
 
 <Base title={`Nothing here — ${product.name}`} description="This address has no page on the Veluno website.">
@@ -11,7 +12,7 @@ import { product } from '../config/product';
       <h1 class="h2" style="margin: 14px 0 10px;">Nothing here.</h1>
       <p class="lead" style="max-width: 46ch; margin-inline: auto;">This address has no page on the Veluno website.</p>
       <div class="hero-actions" style="justify-content: center; margin-top: 26px;">
-        <a class="btn btn-primary" href="/">
+        <a class="btn btn-primary" href={ASSETS.home}>
           Back to the start
           <Icon name="arrow-right" />
         </a>

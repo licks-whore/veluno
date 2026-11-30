@@ -3,6 +3,7 @@
  *  landscape capture (the Android-native rail) and the continue-watching detail. */
 import UiFragment from './Fragment.astro';
 import Frame from './Frame.astro';
+import { asset } from '../config/assets';
 ---
 
 <section class="section" id="experience" aria-labelledby="experience-title">
@@ -32,8 +33,8 @@ import Frame from './Frame.astro';
       </div>
 
       <div class="feature-media" data-reveal-media>
-        <Frame src="/media/screens/landscape-rail.webp" alt="Veluno in landscape: the featured title across the full width with a compact navigation rail at the side" width={1280} height={720} />
-        <UiFragment src="/media/frags/cw.webp" class="frag-cw" width={900} height={367} />
+        <Frame src={asset('/media/screens/landscape-rail.webp')} alt="Veluno in landscape: the featured title across the full width with a compact navigation rail at the side" width={1280} height={720} />
+        <UiFragment src={asset('/media/frags/cw.webp')} class="frag-cw" width={900} height={367} />
       </div>
     </div>
   </div>

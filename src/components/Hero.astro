@@ -2,6 +2,7 @@
 /** A — Immersive opening: editorial headline, product statement, both actions,
  *  and the spatial stage (tilted authentic frame + floating UI fragments). */
 import { androidRequirement, product } from '../config/product';
+import { asset } from '../config/assets';
 import DownloadCta from './DownloadCta.astro';
 import UiFragment from './Fragment.astro';
 import Frame from './Frame.astro';
@@ -37,9 +38,9 @@ import Icon from './Icon.astro';
 
     <div class="hero-stage" data-stage>
       <div class="stage-inner" data-parallax-scene>
-        <Frame src="/media/screens/home-hero.webp" alt="Veluno Home screen: the featured Avengers title with Play and Details actions" width={720} height={1280} loading="eager" />
-        <UiFragment src="/media/frags/cw.webp" class="frag-cw" width={900} height={367} />
-        <UiFragment src="/media/frags/quality.webp" class="frag-quality" width={900} height={617} />
+        <Frame src={asset('/media/screens/home-hero.webp')} alt="Veluno Home screen: the featured Avengers title with Play and Details actions" width={720} height={1280} loading="eager" />
+        <UiFragment src={asset('/media/frags/cw.webp')} class="frag-cw" width={900} height={367} />
+        <UiFragment src={asset('/media/frags/quality.webp')} class="frag-quality" width={900} height={617} />
       </div>
     </div>
   </div>

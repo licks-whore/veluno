@@ -8,6 +8,8 @@
  * invented; values that do not exist yet are `null` and the UI adapts honestly.
  */
 
+import { asset } from './assets';
+
 export const product = {
   name: 'Veluno',
   /** One-line identity, used in the nav and the footer. */
@@ -87,7 +89,7 @@ export const features: Feature[] = [
     body:
       'Veluno reads a live catalogue and keeps it moving: a featured carousel that turns over every 6.5 seconds, then discovery rows — Trending Movies, India’s Top Movies, Trending TV Shows, Latest TV Shows, Top Rated. What you see is what the service is serving right now, not a stale cache of marketing pages.',
     points: ['Featured carousel · 6.5 s turns', 'Five discovery rows', 'Live feed'],
-    media: { frame: '/media/screens/home-rows.webp', frag: '/media/frags/filters.webp', alt: 'Veluno Home screen showing featured titles and discovery rows' },
+    media: { frame: asset('/media/screens/home-rows.webp'), frag: asset('/media/frags/filters.webp'), alt: 'Veluno Home screen showing featured titles and discovery rows' },
   },
   {
     id: 'search',
@@ -97,7 +99,7 @@ export const features: Feature[] = [
     body:
       'Type-ahead suggestions appear while you are still spelling the title. The browse screen narrows the live catalogue with genre, year and language filters and sorts by popularity, rating or recency — the same controls, whether you arrive from search or from a row.',
     points: ['Type-ahead suggestions', 'Genre · year · language filters', 'Three sort orders'],
-    media: { frame: '/media/screens/search-suggestions.webp', frag: '/media/frags/suggest.webp', alt: 'Search suggestions listing Dune titles while typing' },
+    media: { frame: asset('/media/screens/search-suggestions.webp'), frag: asset('/media/frags/suggest.webp'), alt: 'Search suggestions listing Dune titles while typing' },
   },
   {
     id: 'details',
@@ -107,7 +109,7 @@ export const features: Feature[] = [
     body:
       'A title opens onto its full page: overview, top cast, and for series a season picker with every episode’s number, name, runtime and date. Coming-soon titles carry their release date instead of a play button, so nothing pretends to be available before it is.',
     points: ['Seasons & episode lists', 'Top cast', 'Honest coming-soon state'],
-    media: { frame: '/media/screens/detail-tv.webp', frag: '/media/frags/episodes.webp', alt: 'Series detail screen with season one episode list' },
+    media: { frame: asset('/media/screens/detail-tv.webp'), frag: asset('/media/frags/episodes.webp'), alt: 'Series detail screen with season one episode list' },
   },
   {
     id: 'playback',
@@ -117,7 +119,7 @@ export const features: Feature[] = [
     body:
       'Playback runs on Media3: adaptive streaming by default, with a manual quality picker from 144p to 720p that is remembered without being forced onto the next title. Choose an audio language, pick among available sources, skip the intro, hop to the next episode — and control the picture with drag-to-seek preview, hold-for-2× and pinch-to-zoom from 1× to 4×.',
     points: ['Adaptive Auto quality', 'Audio language & source pickers', 'Drag-to-seek · hold-2× · pinch 1–4×'],
-    media: { frame: '/media/screens/player.webp', frag: '/media/frags/sources.webp', alt: 'Player screen showing source and quality pickers during playback' },
+    media: { frame: asset('/media/screens/player.webp'), frag: asset('/media/frags/sources.webp'), alt: 'Player screen showing source and quality pickers during playback' },
   },
   {
     id: 'library',
@@ -127,20 +129,20 @@ export const features: Feature[] = [
     body:
       'Favorites and watch history are stored only on this device — there is no account to create, nothing to sync, nothing to leak. Continue watching picks up exactly where you stopped, down to the episode and the minute, and disappears the moment you clear it.',
     points: ['No account', 'History & favorites on-device', 'Continue watching, episode-accurate'],
-    media: { frame: '/media/screens/library.webp', frag: '/media/frags/cw.webp', alt: 'Library screen with local favorites and continue watching card' },
+    media: { frame: asset('/media/screens/library.webp'), frag: asset('/media/frags/cw.webp'), alt: 'Library screen with local favorites and continue watching card' },
   },
 ];
 
 /** The horizontal "on screen" gallery — authentic captures with plain captions. */
 export const gallery = [
-  { src: '/media/screens/splash.webp', alt: 'Veluno cold start: the splash mark on a black screen', caption: 'Cold start' },
-  { src: '/media/screens/home-hero.webp', alt: 'Home screen with the featured Avengers title and action buttons', caption: 'Featured first' },
-  { src: '/media/screens/home-rows.webp', alt: 'Home discovery rows: trending movies and TV shows', caption: 'Discovery rows' },
-  { src: '/media/screens/detail-tv.webp', alt: 'Series detail screen with overview and cast', caption: 'Title details' },
-  { src: '/media/screens/player.webp', alt: 'Player screen during playback with controls overlay', caption: 'Media3 playback' },
-  { src: '/media/screens/library.webp', alt: 'Library screen with saved favorites', caption: 'Local library' },
-  { src: '/media/screens/settings.webp', alt: 'Settings screen with quality, language and subtitle options', caption: 'Plain settings' },
-  { src: '/media/screens/landscape-rail.webp', alt: 'Landscape orientation with a compact navigation rail at the side', caption: 'Built for landscape' },
+  { src: asset('/media/screens/splash.webp'), alt: 'Veluno cold start: the splash mark on a black screen', caption: 'Cold start' },
+  { src: asset('/media/screens/home-hero.webp'), alt: 'Home screen with the featured Avengers title and action buttons', caption: 'Featured first' },
+  { src: asset('/media/screens/home-rows.webp'), alt: 'Home discovery rows: trending movies and TV shows', caption: 'Discovery rows' },
+  { src: asset('/media/screens/detail-tv.webp'), alt: 'Series detail screen with overview and cast', caption: 'Title details' },
+  { src: asset('/media/screens/player.webp'), alt: 'Player screen during playback with controls overlay', caption: 'Media3 playback' },
+  { src: asset('/media/screens/library.webp'), alt: 'Library screen with saved favorites', caption: 'Local library' },
+  { src: asset('/media/screens/settings.webp'), alt: 'Settings screen with quality, language and subtitle options', caption: 'Plain settings' },
+  { src: asset('/media/screens/landscape-rail.webp'), alt: 'Landscape orientation with a compact navigation rail at the side', caption: 'Built for landscape' },
 ] as const;
 
 /** Installation guidance — the five steps Android actually asks of a sideload. */

@@ -1,8 +1,9 @@
 # veluno-web — the official Veluno product website
 
 A premium, immersive landing page for the **Veluno Android app** — a dark-only client for browsing
-a live movie and TV catalogue. Built with **Astro 5 + TypeScript**, static output for Cloudflare
-Pages, GSAP + ScrollTrigger loaded on demand, no framework runtime.
+a live movie and TV catalogue. Built with **Astro 5 + TypeScript**, static output deployed to
+GitHub Pages (base path derived from the git remote), GSAP + ScrollTrigger loaded on demand, no
+framework runtime.
 
 The research package in `context/veluno/` is reproduced unchanged (audit trail). Every fact on the
 page — features, settings copy, version, Android requirement — traces to that package. Nothing is
@@ -12,14 +13,18 @@ invented.
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321
+npm run dev       # http://localhost:4321/veluno — served under the deployment base path
 npm run build     # static site in dist/
 npm run preview
 npm run check     # astro check — 0 errors at delivery
 ```
 
-Deploy `dist/` with Cloudflare Pages (build `npm run build`, output `dist`). `public/_headers`
-caches hashed assets immutably and keeps HTML revalidating.
+Deploy is automatic: `.github/workflows/deploy.yml` builds `dist/` and publishes it with the
+official GitHub Pages actions on every push to `main` (or manually via *Run workflow*). The
+canonical site URL and base path are derived in `astro.config.mjs` from `git remote get-url
+origin` (project site → `/<repo>`), so no username or repository name is hardcoded anywhere.
+`public/_headers` (Cloudflare caching rules) is kept for a future Cloudflare deployment and is
+ignored by GitHub Pages.
 
 ## ⚠️ Download configuration — the one thing to fill in
 
@@ -54,6 +59,7 @@ release notes when `releaseNotesUrl` is also set.
 ```
 src/
   config/product.ts      ALL product facts, features copy, install steps, download config
+  config/assets.ts       base-path-aware asset resolver: APP_CONFIG.BASE_PATH, asset(), ASSETS
   layouts/Base.astro     head/SEO, backdrop, particles, nav, footer
   pages/index.astro      Hero → Intro → Features → Gallery → Download → Install → Closing
   pages/404.astro
@@ -77,8 +83,9 @@ tools/                   prepare/crop scripts used to produce the media
 
 Title, description, Open Graph/Twitter cards, theme-color, favicons from the product identity are
 always emitted. Canonical URL, `og:url`, absolute `og:image`, `robots.txt`, `sitemap.xml` and
-SoftwareApplication JSON-LD are emitted **only** when a real domain exists — set `ASTRO_SITE`
-(or `site` in `astro.config.mjs`) in Cloudflare Pages. No URL is invented.
+SoftwareApplication JSON-LD are emitted **only** when a real domain exists — for GitHub Pages the
+URL is derived automatically from `git remote get-url origin`; override it with `ASTRO_SITE` (and
+`ASTRO_BASE`) for a custom domain. No URL is invented.
 
 ## Motion & accessibility contract
 

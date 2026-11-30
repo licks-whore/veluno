@@ -3,6 +3,7 @@
  *  only when the signed APK is configured (src/config/product.ts); until then it
  *  shows an honest disabled state — never a fake download, never a debug build. */
 import { androidRequirement, downloadReady, product, trustNotes } from '../config/product';
+import { ASSETS } from '../config/assets';
 import Icon from './Icon.astro';
 ---
 
@@ -21,7 +22,7 @@ import Icon from './Icon.astro';
       <div class="download-grid">
         <div>
           <div class="app-identity">
-            <img src="/icons/veluno-app-icon-512.png" alt={`${product.name} application icon`} width="64" height="64" loading="lazy" decoding="async" />
+            <img src={ASSETS.appIcon} alt={`${product.name} application icon`} width="64" height="64" loading="lazy" decoding="async" />
             <div>
               <p class="name">{product.name}</p>
               <p class="meta">Official Android build · {product.download.channel} channel</p>

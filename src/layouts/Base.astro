@@ -5,6 +5,7 @@ import Nav from '../components/Nav.astro';
 import ParticleField from '../components/ParticleField.astro';
 import DownloadCta from '../components/DownloadCta.astro';
 import { product, seo } from '../config/product';
+import { APP_CONFIG, ASSETS } from '../config/assets';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/site.css';
@@ -17,10 +18,22 @@ interface Props {
 }
 const { title = seo.title, description = product.description } = Astro.props;
 
-// Absolute URLs exist only when a real production domain is configured (ASTRO_SITE).
+// Absolute URLs exist only when a real production domain is configured (site in astro.config.mjs).
 const siteUrl = import.meta.env.SITE ? new URL(import.meta.env.SITE) : undefined;
-const canonical = siteUrl && new URL(Astro.url.pathname, siteUrl);
-const socialImage = siteUrl && new URL('/social-square.png', siteUrl);
+if (siteUrl && !siteUrl.pathname.endsWith('/')) siteUrl.pathname += '/';
+
+// Canonical path of this route relative to the deployment base path, so a project
+// subpath (`/<repo>/`) never escapes into the domain root.
+const basePath = APP_CONFIG.BASE_PATH.endsWith('/') ? APP_CONFIG.BASE_PATH.slice(0, -1) : APP_CONFIG.BASE_PATH;
+let routePath = Astro.url.pathname;
+if (basePath && routePath.startsWith(basePath)) routePath = routePath.slice(basePath.length);
+routePath = routePath.replace(/^\/+/, '');
+const cleanRoute = routePath.replace(/\/+$/, ''); // '' for the site root
+const isNotFound = cleanRoute === '404' || cleanRoute === '404.html';
+const canonical = siteUrl && !isNotFound
+  ? new URL(cleanRoute, siteUrl)
+  : undefined; // never claim a canonical URL for the not-found page
+const socialImage = siteUrl && new URL(ASSETS.socialImage, siteUrl);
 const jsonLd = siteUrl
   ? JSON.stringify({
       '@context': 'https://schema.org',
@@ -43,11 +56,11 @@ const jsonLd = siteUrl
     <meta name="description" content={description} />
     <meta name="theme-color" content={seo.themeColor} />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="/favicon.ico" sizes="64x64" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={ASSETS.favicon} sizes="64x64" />
+    <link rel="icon" href={ASSETS.faviconPng} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={ASSETS.appleTouchIcon} />
     {canonical && <link rel="canonical" href={canonical.href} />}
-    {siteUrl && <link rel="sitemap" href="/sitemap.xml" />}
+    {siteUrl && <link rel="sitemap" href={ASSETS.sitemap} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={seo.siteName} />
     <meta property="og:title" content={title} />
@@ -75,7 +88,7 @@ const jsonLd = siteUrl
       <div class="container">
         <div class="footer-row">
           <a class="brand" href="#top">
-            <img src="/icons/ic_splash_logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
+            <img src={ASSETS.logo} alt="" width="26" height="26" loading="lazy" decoding="async" />
             <span>{product.name}</span>
           </a>
           <nav class="footer-links" aria-label="Footer">
