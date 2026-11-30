@@ -1,0 +1,14 @@
+---
+/** Floating interface fragment: a cropped UI detail at its own depth. Decorative. */
+interface Props {
+  src: string;
+  class: string;
+  width?: number;
+  height?: number;
+}
+const { src, class: className, width, height } = Astro.props;
+---
+
+<div class:list={['frag', className]} aria-hidden="true">
+  <img src={src} alt="" loading="lazy" decoding="async" width={width} height={height} />
+</div>

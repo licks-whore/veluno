@@ -1,0 +1,51 @@
+---
+/** A — Immersive opening: editorial headline, product statement, both actions,
+ *  and the spatial stage (tilted authentic frame + floating UI fragments). */
+import { androidRequirement, product } from '../config/product';
+import DownloadCta from './DownloadCta.astro';
+import UiFragment from './Fragment.astro';
+import Frame from './Frame.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="hero" id="top" data-hero aria-labelledby="hero-title">
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>Official website · Android</p>
+      <h1 class="display" id="hero-title">
+        <span class="line">The whole catalogue.</span>
+        <span class="line accent">Only the dark.</span>
+      </h1>
+      <p class="lead" data-reveal>
+        {product.tagline} Featured picks, discovery rows, filtered browsing and Media3 playback —
+        with no account and nothing leaving your device.
+      </p>
+      <div class="hero-actions" data-reveal>
+        <DownloadCta variant="primary" />
+        <a class="btn btn-ghost" href="#experience">Explore <Icon name="arrow-right" /></a>
+      </div>
+      <ul class="hero-meta" data-reveal aria-label="Product facts">
+        <li class="chip chip-accent"><Icon name="moon" />Dark-only by design</li>
+        <li class="chip">{androidRequirement}</li>
+        <li class="chip">No account</li>
+        <li class="chip">v{product.download.version}</li>
+      </ul>
+    </div>
+
+    <div class="hero-stage" data-stage>
+      <div class="stage-inner" data-parallax-scene>
+        <Frame src="/media/screens/home-hero.webp" alt="Veluno Home screen: the featured Avengers title with Play and Details actions" width={720} height={1280} loading="eager" />
+        <UiFragment src="/media/frags/cw.webp" class="frag-cw" width={900} height={367} />
+        <UiFragment src="/media/frags/quality.webp" class="frag-quality" width={900} height={617} />
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#experience" aria-hidden="true" tabindex="-1">
+    <span>Scroll</span>
+    <span class="wire"></span>
+  </a>
+</section>

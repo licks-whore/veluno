@@ -1,0 +1,46 @@
+---
+/** C — Feature storytelling: five real capabilities as large editorial blocks with
+ *  authentic frames and floating fragments. Asymmetric, alternating, no card grid. */
+import { features } from '../config/product';
+import UiFragment from './Fragment.astro';
+import Frame from './Frame.astro';
+---
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-reveal>02 · Features</span>
+      <h2 class="h2" id="features-title" data-reveal>Five things it does properly.</h2>
+      <p class="lead" data-reveal>
+        Everything below is in the shipping app — shown with its own screens, not mock-ups.
+      </p>
+    </div>
+
+    {
+      features.map((f, i) => (
+        <article class:list={['feature', i % 2 === 1 && 'flip']} id={f.id} aria-labelledby={`${f.id}-title`}>
+          <div class="feature-copy" data-reveal>
+            <span class="index">{f.index}</span>
+            <h3 class="h3" id={`${f.id}-title`}>{f.title}</h3>
+            <p class="lede">{f.lede}</p>
+            <p class="body">{f.body}</p>
+            <ul class="points" aria-label="Facts">
+              {f.points.map((p) => (
+                <li class="chip">{p}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="feature-media" data-reveal-media>
+            {f.media.frame && <Frame src={f.media.frame} alt={f.media.alt} />}
+            {f.media.frag && (
+              <Fragment
+                src={f.media.frag}
+                class={f.id === 'catalogue' ? 'frag-filters' : f.id === 'search' ? 'frag-suggest' : f.id === 'details' ? 'frag-episodes' : f.id === 'playback' ? 'frag-sources' : 'frag-cw'}
+              />
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+/** Fixed navigation: brand, section links, and the download action that is always
+ *  one tap away. `scrolled` (set by motion.ts) adds the translucent backdrop. */
+import { navLinks, product } from '../config/product';
+import DownloadCta from './DownloadCta.astro';
+---
+
+<header class="site-nav" data-nav>
+  <div class="container">
+    <a class="brand" href="#top" aria-label={`${product.name} — back to top`}>
+      <img src="/icons/ic_splash_logo.svg" alt="" width="30" height="30" />
+      <span>{product.name}</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="nav-cta">
+      <DownloadCta />
+    </div>
+  </div>
+</header>

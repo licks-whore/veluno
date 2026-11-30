@@ -1,0 +1,95 @@
+---
+/** E — The download experience: the primary conversion point. The action is real
+ *  only when the signed APK is configured (src/config/product.ts); until then it
+ *  shows an honest disabled state — never a fake download, never a debug build. */
+import { androidRequirement, downloadReady, product, trustNotes } from '../config/product';
+import Icon from './Icon.astro';
+---
+
+<section class="section" id="download" aria-labelledby="download-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-reveal>04 · Get the app</span>
+      <h2 class="h2" id="download-title" data-reveal>One file. Two minutes. Done.</h2>
+      <p class="lead" data-reveal>
+        Veluno installs like any Android app: download the APK, open it, confirm. Nothing else —
+        no store, no account.
+      </p>
+    </div>
+
+    <div class="download-stage" data-reveal>
+      <div class="download-grid">
+        <div>
+          <div class="app-identity">
+            <img src="/icons/veluno-app-icon-512.png" alt={`${product.name} application icon`} width="64" height="64" loading="lazy" decoding="async" />
+            <div>
+              <p class="name">{product.name}</p>
+              <p class="meta">Official Android build · {product.download.channel} channel</p>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            {
+              downloadReady && product.download.apkUrl ? (
+                <a class="btn btn-primary" href={product.download.apkUrl} download rel="noopener">
+                  <Icon name="download" />
+                  Download APK
+                </a>
+              ) : (
+                <button type="button" class="btn btn-primary" disabled aria-describedby="download-status">
+                  <Icon name="download" />
+                  Download APK
+                </button>
+              )
+            }
+            <a class="btn btn-ghost" href="#install">Installation guide</a>
+          </div>
+
+          <p class="download-status" id="download-status">
+            <span class="dot" aria-hidden="true"></span>
+            {
+              downloadReady ? (
+                <span>
+                  Latest release: v{product.download.version}
+                  {product.download.releaseNotesUrl && (
+                    <>
+                      {' · '}<a href={product.download.releaseNotesUrl} rel="noopener">release notes</a>
+                    </>
+                  )}
+                </span>
+              ) : (
+                <span>
+                  <strong>Not published yet.</strong> The first signed release is not up — this action activates the
+                  moment the APK is published, and it will link to that build directly. Nothing here points at a
+                  development build.
+                </span>
+              )
+            }
+          </p>
+        </div>
+
+        <dl class="specs" aria-label="Release details">
+          <div><dt>Version</dt><dd>v{product.download.version} <span class="text-dim">(code {product.download.versionCode})</span></dd></div>
+          <div><dt>Status</dt><dd>{downloadReady ? 'Published' : 'First public release pending'}</dd></div>
+          <div><dt>Requires</dt><dd>{androidRequirement}</dd></div>
+          <div><dt>File size</dt><dd>{product.download.apkSizeMB ? `${product.download.apkSizeMB} MB` : 'with the release'}</dd></div>
+          <div><dt>Release notes</dt><dd>{product.download.releaseNotesUrl ? <a href={product.download.releaseNotesUrl} rel="noopener">View notes</a> : 'published with the release'}</dd></div>
+        </dl>
+      </div>
+
+      <ul class="trust-grid" aria-label="Distribution facts">
+        {
+          trustNotes.map((t) => (
+            <li class="trust">
+              <p class="t">
+                <Icon name={t.title === 'Verified updates' ? 'shield' : t.title === 'Local by design' ? 'lock' : t.title === 'Ad-supported, disclosed' ? 'info' : 'check'} />
+                {t.title}
+              </p>
+              <p>{t.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

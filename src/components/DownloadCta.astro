@@ -1,0 +1,31 @@
+---
+/** The download call-to-action used in the nav, hero and closing.
+ *  When the signed APK is configured it is a real download link; until then it
+ *  routes to the download section, where the honest status is shown. */
+import { downloadReady, product } from '../config/product';
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'ghost';
+}
+const { variant = 'primary' } = Astro.props;
+---
+
+{
+  downloadReady && product.download.apkUrl ? (
+    <a
+      class:list={['btn', variant === 'primary' ? 'btn-primary' : 'btn-ghost']}
+      href={product.download.apkUrl}
+      download
+      rel="noopener"
+    >
+      <Icon name="download" />
+      Download APK
+    </a>
+  ) : (
+    <a class:list={['btn', variant === 'primary' ? 'btn-primary' : 'btn-ghost']} href="#download">
+      <Icon name="download" />
+      Get the app
+    </a>
+  )
+}

@@ -1,0 +1,21 @@
+---
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { product } from '../config/product';
+---
+
+<Base title={`Nothing here — ${product.name}`} description="This address has no page on the Veluno website.">
+  <section class="section" style="min-height: 72svh; display: grid; align-items: center;" aria-label="Page not found">
+    <div class="container" style="text-align: center;">
+      <p class="eyebrow" style="justify-content: center;">404</p>
+      <h1 class="h2" style="margin: 14px 0 10px;">Nothing here.</h1>
+      <p class="lead" style="max-width: 46ch; margin-inline: auto;">This address has no page on the Veluno website.</p>
+      <div class="hero-actions" style="justify-content: center; margin-top: 26px;">
+        <a class="btn btn-primary" href="/">
+          Back to the start
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

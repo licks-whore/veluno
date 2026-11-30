@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512">
+      <stop offset="0" stop-color="#3B2B20"/><stop offset="1" stop-color="#241A13"/>
+    </linearGradient>
+    <linearGradient id="vee" gradientUnits="userSpaceOnUse" x1="136" y1="140" x2="316" y2="398">
+      <stop offset="0" stop-color="#FFB782"/><stop offset="0.5" stop-color="#FF7A18"/><stop offset="1" stop-color="#D95800"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(256 256) scale(0.86) translate(-256 -256)">
+    <path fill="url(#ring)" fill-opacity="0.6" d="M256,80 A176,176 0 1,0 256,432 A176,176 0 1,0 256,80 Z"/>
+    <path fill="url(#vee)" d="M148,140 C140,140 132,148 136,158 L236,382 C244,398 268,398 276,382 L316,294 L256,160 C252,148 240,140 228,140 Z"/>
+    <path fill="#FFB782" d="M364,140 C374,140 382,150 376,160 L328,268 L290,182 C286,172 294,162 304,162 L340,162 C348,162 356,152 354,144 Z"/>
+  </g>
+</svg>

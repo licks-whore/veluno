@@ -1,0 +1,65 @@
+/* Motion rules: the CSS side of the reduced-motion contract. JS-applied initial
+   states live here too, so that no-JS visitors always see everything. */
+
+html.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  will-change: opacity, transform;
+}
+
+html.motion-ok .hero-copy .display .line {
+  transform: translateY(112%);
+}
+
+html.motion-ok .hero-copy .display {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+html.motion-ok .hero-copy > :not(.display),
+html.motion-ok .hero-stage .frame {
+  opacity: 0;
+}
+
+html.motion-ok .hero-stage .frame {
+  transform: translateY(40px) rotateY(10deg);
+}
+
+/* scroll cue and orbs are decorative motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orb,
+  .frag,
+  .scroll-cue .wire,
+  .closing .beam {
+    animation: none !important;
+  }
+
+  .btn,
+  .shot .frame,
+  .stage-inner {
+    transition: none !important;
+  }
+
+  .btn-primary:hover,
+  .btn-ghost:hover,
+  .shot:hover .frame {
+    transform: none;
+  }
+
+  html.motion-ok [data-reveal],
+  html.motion-ok .hero-copy .display .line,
+  html.motion-ok .hero-copy > :not(.display),
+  html.motion-ok .hero-stage .frame {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .stage-inner {
+    transform: none !important;
+  }
+}

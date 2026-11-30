@@ -1,0 +1,40 @@
+---
+/** D — Product visualization: an unretouched horizontal run of real captures.
+ *  Mobile: native snap scroll. Desktop + motion: pinned, panned by ScrollTrigger. */
+import { gallery } from '../config/product';
+import Frame from './Frame.astro';
+---
+
+<section class="section" id="screens" aria-labelledby="screens-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-reveal>03 · On screen</span>
+      <h2 class="h2" id="screens-title" data-reveal>The interface, unretouched.</h2>
+      <p class="lead" data-reveal>
+        Real captures from the build — the same dark surfaces and motion you will install.
+      </p>
+    </div>
+  </div>
+
+  <div class="gallery-viewport" data-gallery tabindex="0" role="group" aria-label="Application screen gallery, scroll horizontally">
+    <ul class="gallery-track" data-gallery-track>
+      {
+        gallery.map((shot, i) => (
+          <li class:list={['shot', shot.src.includes('landscape') && 'shot-wide']} data-gallery-shot>
+            <figure>
+              <Frame src={shot.src} alt={shot.alt} wide={shot.src.includes('landscape')} />
+              <figcaption>
+                <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                {shot.caption}
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="container">
+    <p class="gallery-hint" data-reveal>Scroll sideways — or keep scrolling on desktop</p>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+/** B — Product introduction: what Veluno is, in two paragraphs, over the
+ *  landscape capture (the Android-native rail) and the continue-watching detail. */
+import UiFragment from './Fragment.astro';
+import Frame from './Frame.astro';
+---
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-reveal>01 · The product</span>
+      <h2 class="h2" id="experience-title" data-reveal>Built dark, built for the catalogue.</h2>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-copy" data-reveal>
+        <p class="lead">
+          Veluno does not have a light theme. Every surface is a true-black room tuned for dim
+          evenings — restrained orange accents, no glare, no settings to fight with.
+        </p>
+        <p>
+          Under that surface it is a working catalogue client: a live feed of movies and series,
+          type-ahead search, filters that actually narrow the list, full title pages with seasons
+          and episodes, and playback on Android's Media3. Favorites and history stay on the device —
+          there is no account, so there is nothing to sign into and nothing to leak.
+        </p>
+        <ul class="chip-row" aria-label="Identity">
+          <li class="chip chip-accent">Dark-only UI</li>
+          <li class="chip">Android-native</li>
+          <li class="chip">Live catalogue</li>
+        </ul>
+      </div>
+
+      <div class="feature-media" data-reveal-media>
+        <Frame src="/media/screens/landscape-rail.webp" alt="Veluno in landscape: the featured title across the full width with a compact navigation rail at the side" width={1280} height={720} />
+        <UiFragment src="/media/frags/cw.webp" class="frag-cw" width={900} height={367} />
+      </div>
+    </div>
+  </div>
+</section>

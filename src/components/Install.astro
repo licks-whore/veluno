@@ -1,0 +1,35 @@
+---
+/** F — Installation guidance: the five standard Android sideload steps, plainly told. */
+import { installSteps } from '../config/product';
+---
+
+<section class="section" id="install" aria-labelledby="install-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" data-reveal>05 · Install</span>
+      <h2 class="h2" id="install-title" data-reveal>Sideload, briefly.</h2>
+      <p class="lead" data-reveal>
+        Android asks for one permission the first time. Everything else is ordinary.
+      </p>
+    </div>
+
+    <ol class="steps">
+      {
+        installSteps.map((s) => (
+          <li class="step" data-reveal>
+            <div>
+              <h3 class="h3">{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="small" data-reveal>
+      These are the standard Android steps for installing an APK you have downloaded. On Android 8.0
+      and newer, install permissions are managed per app — Settings → Apps → Special access → Install
+      unknown apps — and you can revoke the permission at any time.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+---
+/** Base layout: SEO head (no invented URLs), the atmospheric backdrop, particles,
+ *  navigation, the page, and the footer. One deferred script drives all motion. */
+import Nav from '../components/Nav.astro';
+import ParticleField from '../components/ParticleField.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import { product, seo } from '../config/product';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/site.css';
+import '../styles/scenes.css';
+import '../styles/motion.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = seo.title, description = product.description } = Astro.props;
+
+// Absolute URLs exist only when a real production domain is configured (ASTRO_SITE).
+const siteUrl = import.meta.env.SITE ? new URL(import.meta.env.SITE) : undefined;
+const canonical = siteUrl && new URL(Astro.url.pathname, siteUrl);
+const socialImage = siteUrl && new URL('/social-square.png', siteUrl);
+const jsonLd = siteUrl
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: product.name,
+      operatingSystem: 'Android',
+      applicationCategory: 'MultimediaApplication',
+      description: product.description,
+      softwareVersion: product.download.version,
+    })
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={seo.themeColor} />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.ico" sizes="64x64" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    {siteUrl && <link rel="sitemap" href="/sitemap.xml" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={seo.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {socialImage && <meta property="og:image" content={socialImage.href} />}
+    {socialImage && <meta property="og:image:width" content="1200" />}
+    {socialImage && <meta property="og:image:height" content="1200" />}
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage.href} />}
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="backdrop" aria-hidden="true"></div>
+    <ParticleField />
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-row">
+          <a class="brand" href="#top">
+            <img src="/icons/ic_splash_logo.svg" alt="" width="26" height="26" loading="lazy" decoding="async" />
+            <span>{product.name}</span>
+          </a>
+          <nav class="footer-links" aria-label="Footer">
+            <a href="#experience">Experience</a>
+            <a href="#features">Features</a>
+            <a href="#screens">On screen</a>
+            <a href="#download">Download</a>
+            <a href="#install">Install</a>
+          </nav>
+          <div class="nav-cta">
+            <DownloadCta />
+          </div>
+        </div>
+        <p class="legal">
+          {product.name} is an Android application for browsing a live movie and television catalogue.
+          Catalogue data is served via {product.catalogueSource}; posters, stills and interface captures
+          are shown for reference and remain the property of their owners. Ads are provided by a third
+          party. v{product.download.version} — first public release pending.
+        </p>
+      </div>
+    </footer>
+
+    <script src="../scripts/motion.ts"></script>
+  </body>
+</html>

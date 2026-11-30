@@ -1,0 +1,24 @@
+---
+/** G — Final conversion: the cinematic close that lands on the download action. */
+import DownloadCta from './DownloadCta.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="section closing" aria-labelledby="closing-title">
+  <span class="beam" aria-hidden="true"></span>
+  <div class="container">
+    <h2 class="display" id="closing-title" data-reveal>
+      Ready when <span class="accent">you are.</span>
+    </h2>
+    <p class="lead" data-reveal>
+      The catalogue is live. The room is dark. The installer is one tap away.
+    </p>
+    <div class="hero-actions" data-reveal>
+      <DownloadCta variant="primary" />
+      <a class="btn btn-ghost" href="#top">
+        Back to the top
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+</section>

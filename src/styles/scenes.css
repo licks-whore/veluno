@@ -1,0 +1,446 @@
+/* Scenes: the spatial layer — hero stage, device frames, floating fragments,
+   the pinned screen gallery, particles and the closing moment. */
+
+/* ---- Hero ------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--nav-h) + clamp(20px, 5vh, 56px));
+  padding-bottom: clamp(48px, 8vh, 96px);
+  overflow: clip;
+}
+
+/* slow organic orbs, pure gradients (no filter blur) */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orb-a {
+  width: clamp(340px, 46vw, 760px);
+  height: clamp(340px, 46vw, 760px);
+  top: -18%;
+  right: -10%;
+  background: radial-gradient(circle at 38% 40%, rgba(255, 122, 24, 0.16), transparent 62%);
+  animation: drift-a 26s var(--ease-swift) infinite alternate;
+}
+
+.orb-b {
+  width: clamp(260px, 34vw, 560px);
+  height: clamp(260px, 34vw, 560px);
+  bottom: -16%;
+  left: -8%;
+  background: radial-gradient(circle at 60% 55%, rgba(58, 75, 138, 0.20), transparent 64%);
+  animation: drift-b 32s var(--ease-swift) infinite alternate;
+}
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-6%, 7%, 0) scale(1.08); }
+}
+
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(8%, -6%, 0) scale(1); }
+}
+
+.hero-grid {
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 980px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+
+.hero-copy {
+  display: grid;
+  gap: clamp(20px, 3vh, 30px);
+  max-width: 640px;
+}
+
+.hero-copy .display .line {
+  display: block;
+}
+
+.hero-copy .display .dim {
+  color: var(--slate-500);
+}
+
+.hero-copy .display .accent {
+  color: var(--brand-400);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---- Hero stage: tilted frame + floating interface fragments ----------------- */
+.hero-stage {
+  position: relative;
+  perspective: 1500px;
+}
+
+.stage-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my, 0) * -2.4deg)) rotateY(calc(var(--mx, 0) * 3.6deg));
+  transition: transform 220ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Device frame — a bezel, not a browser chrome, used sparingly */
+.frame {
+  position: relative;
+  border-radius: var(--r-frame);
+  padding: 9px;
+  background: linear-gradient(200deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 40%), var(--ink-850);
+  border: 1px solid var(--white-15);
+  box-shadow: var(--shadow-frame);
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+
+.frame .screen {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ink-950);
+  aspect-ratio: 720 / 1280;
+}
+
+.frame .screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a faint glass sweep across the glass */
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 22px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0%, transparent 24%);
+  pointer-events: none;
+}
+
+/* landscape frame variant */
+.frame-land {
+  width: min(100%, 640px);
+}
+
+.frame-land .screen {
+  aspect-ratio: 1280 / 720;
+}
+
+/* Floating fragments: cropped UI details at their own depths */
+.frag {
+  position: absolute;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-900);
+  border: 1px solid var(--white-15);
+  box-shadow: var(--shadow-frag);
+  transform: translate3d(calc(var(--mx, 0) * var(--depth, 10) * 1px), calc(var(--my, 0) * var(--depth, 10) * 0.8px), 0);
+  will-change: transform;
+}
+
+.frag img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.frag-cw {
+  width: clamp(180px, 19vw, 250px);
+  left: -5%;
+  bottom: 3%;
+  --depth: 18;
+  animation: bob 9s ease-in-out infinite alternate;
+}
+
+.frag-quality {
+  width: clamp(150px, 16vw, 205px);
+  right: -7%;
+  top: 16%;
+  --depth: 26;
+  animation: bob 11s ease-in-out 0.8s infinite alternate-reverse;
+}
+
+.frag-sources {
+  width: clamp(180px, 20vw, 260px);
+  right: -6%;
+  bottom: -4%;
+  --depth: 14;
+  animation: bob 10s ease-in-out 1.6s infinite alternate;
+}
+
+.frag-update {
+  width: clamp(170px, 19vw, 240px);
+  left: -5%;
+  top: 5%;
+  --depth: 22;
+  animation: bob 12s ease-in-out 0.4s infinite alternate-reverse;
+}
+
+@keyframes bob {
+  from { translate: 0 -6px; }
+  to { translate: 0 10px; }
+}
+
+@media (max-width: 979px) {
+  .frag-cw,
+  .frag-quality,
+  .frag-sources,
+  .frag-update {
+    display: none;
+  }
+
+  .hero-stage {
+    max-width: 380px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 980px) {
+  .hero-stage .frame {
+    margin-inline: 8%;
+  }
+}
+
+/* scroll cue */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--slate-400);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.scroll-cue .wire {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, var(--brand-500), transparent);
+  animation: wire 2.2s var(--ease-swift) infinite;
+  transform-origin: top;
+}
+
+@keyframes wire {
+  0% { transform: scaleY(0); opacity: 0; }
+  35% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* ---- Particles ---------------------------------------------------------------- */
+.particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-backdrop);
+  pointer-events: none;
+}
+
+/* ---- Gallery (03) ---------------------------------------------------------------- */
+.gallery-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding-block: 10px 26px;
+}
+
+.gallery-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 30px);
+  width: max-content;
+  padding-inline: var(--gutter);
+  max-width: none;
+}
+
+.shot {
+  flex: none;
+  scroll-snap-align: center;
+  display: grid;
+  gap: 12px;
+}
+
+.shot .frame {
+  width: clamp(200px, 24vw, 300px);
+  margin-inline: 0;
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+
+.shot:hover .frame {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-3deg);
+  box-shadow: var(--shadow-frame), 0 18px 60px rgba(255, 122, 24, 0.12);
+}
+
+.shot figcaption {
+  color: var(--slate-400);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.shot figcaption .n {
+  font-family: var(--font-mono);
+  color: var(--brand-300);
+  font-size: 0.75rem;
+}
+
+/* landscape shot spans wider */
+.shot-wide .frame {
+  width: clamp(320px, 40vw, 520px);
+}
+
+.shot-wide .frame .screen {
+  aspect-ratio: 1280 / 720;
+}
+
+/* Desktop + motion allowed: the track is pinned and panned by ScrollTrigger.
+   overflow-x is clipped so the wide track never widens the page; the transform
+   still pans inside. (html.motion-ok is set by the script; reduced motion / no JS
+   keep the native snap scroll.) */
+@media (min-width: 900px) {
+  html.motion-ok .gallery-viewport {
+    overflow: clip visible;
+  }
+
+  html.motion-ok .gallery-track {
+    padding-inline: max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter));
+  }
+}
+
+.gallery-hint {
+  color: var(--slate-500);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ---- Feature media ----------------------------------------------------------------- */
+.feature-media {
+  position: relative;
+}
+
+.feature-media .frame {
+  width: min(100%, 320px);
+  margin-left: auto;
+}
+
+.feature-media .frag {
+  position: absolute;
+  z-index: 2;
+}
+
+.feature-media .frag-filters {
+  width: clamp(230px, 30vw, 360px);
+  left: -4%;
+  bottom: -8%;
+  --depth: 12;
+}
+
+.feature-media .frag-suggest {
+  width: clamp(220px, 28vw, 330px);
+  left: -6%;
+  bottom: -6%;
+  --depth: 12;
+}
+
+.feature-media .frag-episodes {
+  width: clamp(230px, 30vw, 350px);
+  left: -8%;
+  bottom: -10%;
+  --depth: 12;
+}
+
+.feature-media .frag-sources {
+  width: clamp(220px, 28vw, 330px);
+  left: -10%;
+  bottom: -12%;
+  --depth: 12;
+}
+
+.feature-media .frag-cw {
+  left: -8%;
+  bottom: -10%;
+  width: clamp(220px, 28vw, 330px);
+  --depth: 12;
+}
+
+/* ---- Download / closing ------------------------------------------------------------- */
+.closing {
+  position: relative;
+  text-align: center;
+  overflow: clip;
+  padding: clamp(20px, 4vw, 40px) 0;
+}
+
+.closing::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(560px, 80vw, 1100px);
+  height: clamp(360px, 52vw, 720px);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(255, 122, 24, 0.14), transparent 72%);
+  pointer-events: none;
+}
+
+.closing .display {
+  position: relative;
+  margin-bottom: clamp(22px, 4vh, 36px);
+}
+
+.closing .hero-actions {
+  position: relative;
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* subtle looping sheen on the closing panel */
+.closing .beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: clamp(80px, 16vh, 160px);
+  background: linear-gradient(to bottom, transparent, var(--brand-500), transparent);
+  opacity: 0.5;
+  animation: wire 3.4s var(--ease-swift) infinite;
+}

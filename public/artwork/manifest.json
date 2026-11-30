@@ -1,0 +1,92 @@
+{
+  "hunger-games-sunrise-on-the-reaping": {
+    "source": "screenshot",
+    "w": 482,
+    "h": 723,
+    "files": {
+      "482": "poster-hunger-games-sunrise-on-the-reaping.jpg",
+      "240": "poster-hunger-games-sunrise-on-the-reaping-240.jpg"
+    },
+    "bakedScrim": true
+  },
+  "the-odyssey": {
+    "source": "screenshot",
+    "w": 482,
+    "h": 723,
+    "files": {
+      "482": "poster-the-odyssey.jpg",
+      "240": "poster-the-odyssey-240.jpg"
+    },
+    "bakedScrim": true
+  },
+  "street-fighter": {
+    "source": "screenshot",
+    "w": 482,
+    "h": 723,
+    "files": {
+      "482": "poster-street-fighter.jpg",
+      "240": "poster-street-fighter-240.jpg"
+    },
+    "bakedScrim": true
+  },
+  "dune": {
+    "source": "screenshot",
+    "w": 415,
+    "h": 623,
+    "files": {
+      "415": "poster-dune.jpg",
+      "240": "poster-dune-240.jpg"
+    },
+    "bakedScrim": true
+  },
+  "dune-part-three": {
+    "source": "screenshot",
+    "w": 415,
+    "h": 623,
+    "files": {
+      "415": "poster-dune-part-three.jpg",
+      "240": "poster-dune-part-three-240.jpg"
+    },
+    "bakedScrim": true
+  },
+  "dune-prophecy": {
+    "source": "screenshot",
+    "w": 325,
+    "h": 490,
+    "files": {
+      "325": "poster-dune-prophecy.jpg",
+      "166": "poster-dune-prophecy-166.jpg"
+    },
+    "bakedScrim": false
+  },
+  "still-dune-prophecy-s1e1": {
+    "source": "screenshot",
+    "w": 683,
+    "h": 328,
+    "files": {
+      "683": "still-dune-prophecy-s1e1.jpg",
+      "340": "still-dune-prophecy-s1e1-340.jpg"
+    },
+    "bakedScrim": false
+  },
+  "avengers-doomsday": {
+    "source": "supplied",
+    "w": 500,
+    "h": 750,
+    "files": {
+      "500": "poster-avengers-doomsday.jpg",
+      "250": "poster-avengers-doomsday-250.jpg"
+    },
+    "bakedScrim": false
+  },
+  "backdrop-avengers-doomsday": {
+    "source": "supplied",
+    "w": 1280,
+    "h": 720,
+    "files": {
+      "1280": "backdrop-backdrop-avengers-doomsday.jpg",
+      "640": "backdrop-backdrop-avengers-doomsday-640.jpg"
+    },
+    "bakedScrim": false
+  }
+}
